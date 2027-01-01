@@ -1,0 +1,200 @@
+Credits and licences for omarchy-glass-screensaver
+
+This is an unofficial project. It is not made or endorsed by Omarchy.
+
+This repo's own code is under the MIT license in LICENSE. The parts below come from others and keep
+their own notices.
+
+TEXT EFFECTS (tools/ttfx)
+The effects that run through the glass tiles are
+TerminalTextEffects by ChrisBuilds, in ttfx, the Rust port by 37signals / omacom-io, built to
+WebAssembly from https://github.com/organonart/ttfx at 8d79d82. That is ttfx 0.3.2 from
+https://github.com/omacom/ttfx with one commit by James Andrew Walsh, which keeps each character's
+position between cells so the light can move smoothly.
+
+ttfx's own notice:
+
+ttfx is a port of TerminalTextEffects (TTE).
+
+    TerminalTextEffects
+    https://github.com/ChrisBuilds/terminaltexteffects
+    MIT License, Copyright (c) 2023 ChrisBuilds
+
+Every effect in this program, the animation engine's architecture, and the
+command-line interface are that project's design. This port translates the
+work to Rust and reproduces its rendering exactly — frame for frame, byte for
+byte — but originates none of the art.
+
+The parity test suite compares against upstream at commit
+7a91dd9ca6ee0c4f4b1484efee0ecac1bb84104e (v0.15.0). That source is not
+vendored here; tools/parity/fetch_reference.sh clones it on demand.
+
+If you enjoy these effects, the credit belongs upstream.
+
+ttfx's licence:
+
+MIT License
+
+Copyright (c) 2026 37signals / omacom-io
+Copyright (c) 2023 ChrisBuilds (TerminalTextEffects, from which this is ported)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Rust libraries built into the same file, each used under its MIT terms where it offers a choice:
+
+  anstream 1.0.1, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  anstyle 1.0.15, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  anstyle-parse 1.0.1, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  anstyle-query 1.1.6, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  clap 4.6.10, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  clap_builder 4.6.10, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  clap_complete 4.6.12, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  clap_derive 4.6.9, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  clap_lex 1.1.2, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  colorchoice 1.0.6, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  heck 0.5.0, MIT OR Apache-2.0. Copyright (c) 2015 The Rust Project Developers
+  is_terminal_polyfill 1.70.2, MIT OR Apache-2.0. Copyright (c) Individual contributors
+  proc-macro2 1.0.107, MIT OR Apache-2.0. 
+  quote 1.0.47, MIT OR Apache-2.0. 
+  strsim 0.11.1, MIT. Copyright (c) 2015 Danny Guo Copyright (c) 2016 Titus Wormer <tituswormer@gmail.com>
+  syn 3.0.10, MIT OR Apache-2.0. 
+  terminal_size 0.4.4, MIT OR Apache-2.0. Copyright (c) 2015 The terminal-size Developers
+  unicode-ident 1.0.27, (MIT OR Apache-2.0) AND Unicode-3.0. 
+  utf8parse 0.2.2, Apache-2.0 OR MIT. Copyright (c) 2016 Joe Wilm
+
+The MIT permission text above applies to those as well.
+
+The pictures in effects/ are recordings of ttfx running over the Omarchy logo.
+
+SHADER FUNCTIONS
+hash() in glass.frag and originals.frag, and in web/: Hash without Sine, by Dave Hoskins,
+https://www.shadertoy.com/view/4djSRW. Copyright (c) Dave Hoskins, under the MIT permission text above.
+
+aces() in the same files and in tools/film/render.cpp: Stephen Hill's fit of the ACES film curve, from Baking
+Lab by MJP and David Neubelt, https://github.com/TheRealMJP/BakingLab. Copyright (c) MJP and David Neubelt,
+under the MIT permission text above.
+
+GLASS TILES AND PHOSPHOR FADE
+Rebuilt from the recipe in Organon, https://github.com/organonart/organon (the engine crates, MIT
+or Apache-2.0).
+
+The ray and rounded box test in glass.frag, originals.frag, web/ and tools/film/render.cpp is after Inigo Quilez,
+https://iquilezles.org/articles/intersectors/. Copyright (c) Inigo Quilez, under the MIT permission text above.
+
+THE LOGO
+tools/film/logo.txt and the theme colours named in tools/film/scene.mjs are from Omarchy,
+https://github.com/omacom/omarchy (MIT, Copyright (c) David Heinemeier Hansson), under the MIT permission text above. That license covers
+the files. It gives no right to the Omarchy name or logo as trademarks.
+
+TYPE (tools/film/font.js, used by the demo film only)
+VT323, by the VT323 Project Authors, baked into a glyph sheet.
+
+Copyright 2011, The VT323 Project Authors (peter.hull@oikoi.com)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.

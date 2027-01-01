@@ -1,0 +1,3 @@
+*.qsb
+/tools/ttfx/crate/target/
+/web/dist/

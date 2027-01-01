@@ -1,0 +1,25 @@
+# The text effects engine for the CRT page, as WebAssembly. It links ttfx (MIT), the Rust port of
+# TerminalTextEffects (MIT), unmodified and pinned, and hands its cell grid to JavaScript.
+# The approach follows organon-glyphs in organonart/organon. See NOTICE.txt at the root of this repo for the credits.
+[package]
+name = "ttfx-web"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ttfx = { git = "https://github.com/organonart/ttfx.git", rev = "8d79d82" }
+clap = { version = "4", default-features = false, features = ["std", "derive"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[workspace]
