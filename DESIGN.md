@@ -14,7 +14,7 @@ Omarchy has no place for a screensaver's settings, so this one keeps a small fil
 
 **Any theme from one recording.** Each effect is recorded in pure red, green and blue in place of its gradient's three colors. The shader reads the three amounts and mixes the theme's own colors by them. What the three have in common is read as white. Characters with colors of their own, such as the laser's sparks, become the nearest mix. In three themes the finished logo came out within 8 of 255 of what ttfx draws.
 
-**Against Omarchy's own screensaver.** It plays the same 37 effects. Omarchy's picks at random each time; this plays all 37 in a random order, then again in another. Ten of the effects are the same on every run of ttfx, so their recordings are exact. The others start at random there, and here are one recording, seen with a different camera move and sometimes from the other side. A tile shows brightness, not a letter, so effects that change letters become flickering tiles.
+**Against Omarchy's own screensaver.** It plays the same 37 effects, and Prism and Sunrise. Omarchy's picks at random each time; this plays them all in a random order, then again in another. Ten of the effects are the same on every run of ttfx, so their recordings are exact. The others start at random there, and here are one recording, seen with a different camera move and sometimes from the other side. A tile shows brightness, not a letter, so effects that change letters become flickering tiles.
 
 **Known limit:** it always shows the Omarchy logo, even for someone who has set their own.
 
@@ -56,7 +56,7 @@ At 120 Hz on the same machine, 99.3% of pictures stayed up for exactly two refre
 
 ## Prism and Sunrise
 
-Two effects that are not ttfx's. `originals=on` adds them. Nothing in them is recorded: the light is a formula of the time, in `originals.frag`. Its block, room, tube and tone are copied from `glass.frag`, so a change to those has to be made in both. Each tile is also a small lens, which shows an upside-down piece of the light behind the wall.
+Two effects that are not ttfx's. They are in the shuffle with the 37; `extras=off` leaves them out. (Version 1.0 had them off, under a setting called `originals`, which is no longer read.) Nothing in them is recorded: the light is a formula of the time, in `originals.frag`. Its block, room, tube and tone are copied from `glass.frag`, so a change to those has to be made in both. Each tile is also a small lens, which shows an upside-down piece of the light behind the wall.
 
 ## Sound
 

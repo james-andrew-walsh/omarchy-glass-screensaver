@@ -2,7 +2,7 @@
 
 Omarchy's screensaver effects, drawn as lit glass tiles on an old picture tube.
 
-Live glass, not a video: it is traced on the graphics card in your theme's colors, and it plays all 37 effects of Omarchy's own screensaver. It needs the screensaver support in Omarchy 4.7, which is on its development version until then. [DESIGN.md](DESIGN.md) says how it works.
+Live glass, not a video: it is traced on the graphics card in your theme's colors, and it plays all 37 effects of Omarchy's own screensaver, and two of our own, Prism and Sunrise. It needs the screensaver support in Omarchy 4.7, which is on its development version until then. [DESIGN.md](DESIGN.md) says how it works.
 
 ## Installing
 
@@ -20,7 +20,7 @@ It shows right away and is your screensaver from then on. Any key closes it. To 
 
 The first time it runs, it writes `~/.config/omarchy-glass.conf`. Set `quality=` there to `low`, `medium` or `high`. Low is the lightest; high adds the film's softer focus and takes up to about three times the drawing of medium. It draws at the display's own refresh rate, and lowers its resolution by itself if it can't keep 60 frames a second. The change shows the next time the screensaver starts.
 
-`originals=on` in the same file adds two effects of our own to the mix, Prism and Sunrise.
+`extras=off` in the same file leaves out Prism and Sunrise, the two effects of our own.
 
 ## Sound
 

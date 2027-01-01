@@ -95,7 +95,7 @@ Rectangle {
     id: asked
     location: StandardPaths.writableLocation(StandardPaths.GenericConfigLocation) + "/omarchy-glass.conf"
     property string quality: "medium"
-    property string originals: "off"
+    property string extras: "on"
     property string sound: "off"
   }
 
@@ -113,8 +113,9 @@ Rectangle {
   readonly property real headroom: hdr ? 8 : 0
   property real white: 1 // set with hdr: the value that looks like the desktop's white in that window
 
-  // What there is to play. originals=on in the same file adds Prism and Sunrise, our own effects.
-  property var film: String(asked.originals).trim().toLowerCase() === "on" ? Play.withOriginals(Film) : Film
+  // What there is to play: Omarchy's effects, and Prism and Sunrise, our own. extras=off in the same file leaves
+  // those two out. (The setting was originals=off at first, which was written for everyone, so it can't count as a choice.)
+  property var film: String(asked.extras).trim().toLowerCase() === "off" ? Film : Play.withOriginals(Film)
 
   // The order and the camera are new each minute, and the same on every display.
   property real seed: Math.floor(Date.now() / 60000)
