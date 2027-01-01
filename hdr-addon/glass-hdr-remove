@@ -1,0 +1,30 @@
+#!/bin/bash
+# Removes the HDR add-on: turns HDR off, then deletes the add-on. The glass screensaver itself stays.
+set -euo pipefail
+
+name=omarchy-glass-hdr
+entry=$HOME/.config/omarchy/screensavers/$name
+program=$HOME/.local/share/glass-hdr
+export OMARCHY_PATH=${OMARCHY_PATH:-/usr/share/omarchy}
+export PATH=$PATH:$OMARCHY_PATH/bin
+
+# Checked first, so that it does all of it or nothing.
+for folder in "$entry" "$program"; do
+  [[ -e $folder || -L $folder ]] || continue
+  if [[ -L $folder || ! -f $folder/made-by-glass-hdr ]]; then
+    echo "$folder isn't the one I installed, so nothing was removed." >&2
+    exit 1
+  fi
+done
+
+if [[ $(omarchy-screensaver-current) == "$name" ]]; then
+  if omarchy-screensaver-set glass; then
+    echo "HDR is off and your glass screensaver is back as it was. Omarchy shows it now: press a key to close it."
+  else
+    echo "The glass screensaver isn't installed any more, so Omarchy will use Terminal Effects."
+  fi
+fi
+
+for folder in "$entry" "$program"; do
+  [[ ! -d $folder ]] || { rm -rf "$folder"; echo "Removed $folder"; }
+done

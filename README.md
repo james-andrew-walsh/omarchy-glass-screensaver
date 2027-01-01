@@ -26,6 +26,17 @@ The first time it runs, it writes `~/.config/omarchy-glass.conf`. Set `quality=`
 
 Off unless you ask for it: add `sound=on` to the same file. It is quiet air that moves with the camera, small puffs where light lands and as the tiles turn over, and a breath of glass when the logo is whole. It plays on one display.
 
+## HDR (experimental)
+
+If your display is in HDR, an optional add-on lets the glass shine up to 8 times brighter than white. Everyone installs the same screensaver; the add-on goes on top of it:
+
+```
+omarchy screensaver update
+~/.config/omarchy/screensavers/glass/hdr-addon/install.sh
+```
+
+`omarchy screensaver set glass` turns HDR off, `omarchy screensaver set omarchy-glass-hdr` turns it on again, and `~/.local/bin/glass-hdr-remove` removes the add-on. Every connected display has to be in HDR, it needs Hyprland 0.57.2, and it is untested on NVIDIA and Intel graphics. If it can't show HDR, you get the glass as before. [Its README](hdr-addon/README.md) has the rest.
+
 ## What is here
 
 | Path | What it is |
@@ -33,6 +44,7 @@ Off unless you ask for it: add `sound=on` to the same file. It is quiet air that
 | `Screensaver.qml`, `play.js` | The screensaver: what Omarchy runs, and what plays when. |
 | `glass.frag`, `near.frag` | The shaders: the glass, and the light its tiles throw on each other. |
 | `Originals.qml`, `originals.frag`, `originals/` | Prism and Sunrise, the two effects of our own. |
+| `hdr-addon/` | The optional HDR add-on. The screensaver itself doesn't use it. |
 | `effects/` | Recordings of the effects, made by `node tools/record/record.mjs`. |
 | `sound.mjs`, `Sound.qml`, `sound/` | The sound: what is heard and when, the part that plays it in the screensaver, and the files that part plays. |
 | `web/` | The same glass in a browser, with a theme switcher. Serve the repo's root and open `/web/`, or run `node tools/web/build.mjs` for one page that opens from disk. |

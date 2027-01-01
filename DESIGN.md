@@ -66,7 +66,7 @@ The short sounds use `MediaPlayer`. Starting Qt's `SoundEffect` again and again 
 
 ## HDR
 
-`glass.frag` can go up to 8 times brighter than white, when the window's owner sets `hdr` on `Screensaver.qml`. Omarchy can't open an HDR window for a screensaver yet, so this is off. The web version uses it on a display that is in HDR.
+`glass.frag` can go up to 8 times brighter than white, when the window's owner sets `hdr` on `Screensaver.qml`. Omarchy can't open an HDR window for a screensaver yet, so this is off, unless the optional add-on in `hdr-addon/` turns it on. The web version uses it on a display that is in HDR.
 
 ## The web version
 
